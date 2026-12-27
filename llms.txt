@@ -1,0 +1,21 @@
+# Encrypted API Logs for Filament
+
+> A read-only Filament 4 and 5 resource for the calls saved by `webmonks/laravel-encrypted-api-logs`. Composer package `webmonks/filament-encrypted-api-logs`, MIT, by WebMonks Technologies (https://webmonks.in). Namespace `Webmonks\FilamentApiLogs`. PHP 8.2 or newer.
+
+## Install
+
+1. `composer require webmonks/filament-encrypted-api-logs`, then `php artisan migrate`
+2. Add the `api.log` middleware to the API routes to log. Outgoing calls of Laravel's HTTP client are logged without it.
+3. In the panel provider: `->plugin(\Webmonks\FilamentApiLogs\ApiLogsPlugin::make())`
+4. In a service provider: `Gate::define('viewApiLogs', fn ($user) => $user->is_admin);`. Without this gate nobody can open the page.
+
+## API
+
+- `ApiLogsPlugin::make()`: options `navigationGroup($group)`, `navigationSort($sort)`, `hideCredit()`
+- `Resources\ApiLogResource`: pages `index` and `view`, slug `api-logs`. No create, edit or delete.
+- Model: `Webmonks\ApiLogs\ApiLog`, columns `direction` (incoming or outgoing), `method`, `url`, `status`, `duration_ms`, `user_id`, `ip`, `request`, `response`, `created_at`. `request` and `response` are encrypted.
+
+## Rules
+
+- Masking, encryption, retention and excluded URLs are settings of the logging package, in `config/api-logs.php`
+- Changing `API_LOGS_KEY` or `APP_KEY` makes older calls unreadable
