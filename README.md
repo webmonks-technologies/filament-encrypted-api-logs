@@ -18,6 +18,8 @@ It is the Filament page for [Laravel Encrypted API Logs](https://github.com/webm
 | 5 | 11.28 to 13 | 8.2 or newer |
 | 4 | 11.28 to 13 | 8.2 or newer |
 
+Laravel 11 no longer gets security fixes, and Composer may refuse to install it. Use Laravel 12 or 13 for new projects.
+
 ## Setup
 
 ### 1. Install
